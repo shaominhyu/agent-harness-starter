@@ -1,0 +1,19 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / Web
+node_modules/
+apps/web/dist/
+.pnpm-store/
+
+# Local runtime data & SQLite WAL files
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment & OS
+.env
+.env.local
+.DS_Store

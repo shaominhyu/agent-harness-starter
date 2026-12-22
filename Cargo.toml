@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/contracts",
+    "crates/kernel",
+    "features/feature-echo-agent",
+    "apps/server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["shaominhyu"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+[workspace.dependencies]
+harness-contracts = { path = "crates/contracts" }
+harness-kernel = { path = "crates/kernel" }
+feature-echo-agent = { path = "features/feature-echo-agent" }
+
+tokio = { version = "1.43", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "net"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+axum = { version = "0.8", features = ["macros", "json"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+schemars = { version = "0.8", features = ["derive"] }
+ts-rs = { version = "10.1", features = ["serde-compat"] }
+thiserror = "2.0"
+async-trait = "0.1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+futures-core = "0.3"

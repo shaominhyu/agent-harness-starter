@@ -1,0 +1,27 @@
+[package]
+name = "harness-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "harness-server"
+
+[lints]
+workspace = true
+
+[dependencies]
+harness-contracts.workspace = true
+harness-kernel.workspace = true
+feature-echo-agent.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+futures-core.workspace = true
+
+[dev-dependencies]
+tower.workspace = true

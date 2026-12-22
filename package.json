@@ -1,0 +1,23 @@
+{
+  "name": "agent-harness-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-Native Full-Stack Agent Harness Starter (Rust Thin Kernel + Event Sourcing + Auto TS/Schema Contracts + Strict React Cockpit)",
+  "scripts": {
+    "dev:server": "cargo run -p harness-server --bin harness-server",
+    "dev:web": "pnpm --filter @harness/web run dev",
+    "contracts:export": "cargo run -p harness-server --bin export_contracts",
+    "contracts:check": "cargo run -p harness-server --bin export_contracts -- --check",
+    "harness:arch": "node harness/check-architecture.mjs --check",
+    "harness:topology": "node harness/check-architecture.mjs --write",
+    "harness:sync": "pnpm run contracts:export && pnpm run harness:topology",
+    "backend:lint": "cargo clippy --workspace --all-targets -- -D warnings",
+    "backend:test": "cargo test --workspace",
+    "web:check": "pnpm --filter @harness/web run check",
+    "harness:verify": "pnpm run contracts:check && pnpm run harness:arch && pnpm run backend:lint && pnpm run backend:test && pnpm run web:check"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}

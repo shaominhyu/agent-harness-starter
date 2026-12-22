@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "policy": "DEFAULT_FAIL_UNTIL_HARNESS_VERIFY_PASSES",
+  "features": [
+    {
+      "id": "001-golden-echo-agent",
+      "title": "Golden Slice: Event-Sourced Actor + Auto Tool Schema + Human Approval Gate + Time-Travel Fork",
+      "spec_path": "specs/001-golden-echo-agent/spec.md",
+      "crate": "feature-echo-agent",
+      "passes": true
+    }
+  ]
+}

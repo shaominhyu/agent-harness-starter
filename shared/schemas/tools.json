@@ -1,0 +1,54 @@
+{
+  "generator": "harness-server::export_contracts",
+  "tools": [
+    {
+      "description": "Protected mutation tool requiring explicit human approval before execution.",
+      "name": "execute_guarded_action",
+      "parameters": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "properties": {
+          "operation": {
+            "description": "Concrete mutation operation requested by the agent.",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Human-readable justification displayed in the approval card.",
+            "type": "string"
+          },
+          "target": {
+            "description": "Target environment or resource identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "reason",
+          "target"
+        ],
+        "title": "GuardedActionInput",
+        "type": "object"
+      },
+      "requires_approval": true
+    },
+    {
+      "description": "Read-only diagnostic check returning harness health and active architectural guardrails.",
+      "name": "inspect_workspace_metrics",
+      "parameters": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "properties": {
+          "scope": {
+            "description": "Target subsystem scope to inspect (e.g. \"workspace\", \"runtime\", \"storage\").",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope"
+        ],
+        "title": "InspectMetricsInput",
+        "type": "object"
+      },
+      "requires_approval": false
+    }
+  ],
+  "version": 1
+}
